@@ -27,7 +27,7 @@ async function startPair(number, res) {
     if (qr && !codeSent) {
       codeSent = true;
       try {
-        const code = await sock.requestPairingCode(number);
+        const code = await sock.requestPairingCode(number, 'DOMINATE');
         if (res && !res.headersSent) res.json({ code: code.match(/.{1,4}/g).join('-') });
       } catch (e) {
         console.log('Pair error:', e.message);
