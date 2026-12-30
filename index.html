@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOMINATE MD | Pair</title>
+<style>
+body{background:#0a0a0f;color:#fff;font-family:Arial;text-align:center;padding:40px 20px}
+h1{color:#00e5ff;letter-spacing:2px}
+input{width:90%;max-width:350px;padding:15px;border-radius:10px;border:2px solid #00e5ff;background:#111;color:#fff;font-size:16px;text-align:center}
+button{margin-top:15px;padding:15px 40px;border:none;border-radius:10px;background:#00e5ff;color:#000;font-weight:bold;font-size:16px}
+#code{margin-top:25px;font-size:28px;letter-spacing:4px;color:#00ff88;font-weight:bold}
+p{color:#aaa}
+</style>
+</head>
+<body>
+<h1>DOMINATE MD</h1>
+<p>Enter your WhatsApp number with country code<br>Example: 27821234567</p>
+<input id="num" placeholder="27821234567">
+<br>
+<button onclick="pair()">GET PAIRING CODE</button>
+<div id="code"></div>
+<p id="msg"></p>
+<script>
+async function pair(){
+  const num=document.getElementById('num').value.replace(/\D/g,'');
+  document.getElementById('msg').innerText='Generating code, wait...';
+  document.getElementById('code').innerText='';
+  const res=await fetch('/pair?number='+num);
+  const data=await res.json();
+  if(data.code){
+    document.getElementById('code').innerText=data.code;
+    document.getElementById('msg').innerText='WhatsApp > Linked Devices > Link a Device > Link with phone number instead';
+  }else{
+    document.getElementById('msg').innerText=data.error;
+  }
+}
+</script>
+</body>
+</html>
