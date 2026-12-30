@@ -26,6 +26,7 @@ a{color:#8b98b8}
 async function pair(){
  const num=document.getElementById('num').value.replace(/\D/g,'');
  document.getElementById('msg').innerText='Generating code, wait up to 30 seconds...';
+ document.getElementById('btn').disabled=true;document.getElementById('btn').innerText='WAIT...';
  document.getElementById('code').innerText='';
  try{
   const r=await fetch('/pair?number='+num);
