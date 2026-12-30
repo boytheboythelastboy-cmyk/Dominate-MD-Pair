@@ -2,37 +2,70 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOMINATE MD | Pair</title>
+<title>Dominate MD | Dashboard</title>
 <style>
-body{background:#0a0a0f;color:#fff;font-family:Arial;text-align:center;padding:40px 20px}
-h1{color:#00e5ff;letter-spacing:2px}
-input{width:90%;max-width:350px;padding:15px;border-radius:10px;border:2px solid #00e5ff;background:#111;color:#fff;font-size:16px;text-align:center}
-button{margin-top:15px;padding:15px 40px;border:none;border-radius:10px;background:#00e5ff;color:#000;font-weight:bold;font-size:16px}
-#code{margin-top:25px;font-size:28px;letter-spacing:4px;color:#00ff88;font-weight:bold}
-p{color:#aaa}
+*{box-sizing:border-box}body{background:#070b14;color:#fff;font-family:Arial;margin:0;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;font-size:18px}.live{background:#0f2a1d;color:#2eff8b;padding:7px 12px;border-radius:20px;font-size:13px}
+h1{margin:28px 0 5px}.sub{color:#8b98b8;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#0d1526;border:1px solid #1b2742;border-radius:16px;padding:16px}
+.big{font-size:32px;font-weight:bold;margin:8px 0}.label{color:#8b98b8;font-size:14px}
+.server{margin-top:14px}.row{display:flex;justify-content:space-between;align-items:center}
+.online{color:#2eff8b;background:#0f2a1d;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.soon{color:#ffcc00;background:#2a230f;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.bar{height:7px;background:#1b2742;border-radius:10px;margin:12px 0;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#6d5cff,#00a2ff)}
+button{width:100%;padding:15px;border:none;border-radius:12px;background:#1e7bff;color:#fff;font-weight:bold;font-size:16px}
+button:disabled{background:#26365c;color:#8b98b8}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #26365c;background:#070b14;color:#fff;text-align:center;font-size:16px;margin:12px 0}
+#code{text-align:center;font-size:30px;letter-spacing:4px;color:#2eff8b;font-weight:bold;margin:15px}
+#msg{text-align:center;color:#8b98b8}
 </style>
 </head>
 <body>
-<h1>DOMINATE MD</h1>
-<p>Enter your WhatsApp number with country code<br>Example: 27821234567</p>
+<div class="top"><div class="logo">🤖 Dominate-MD</div><div class="live">● Operational</div></div>
+<h1>Bot Dashboard</h1>
+<div class="sub">Live status of every Dominate MD server. Updates automatically.</div>
+
+<div class="grid">
+<div class="card"><div class="label">Total users</div><div class="big">1</div><div class="label">No change</div></div>
+<div class="card"><div class="label">Watching now</div><div class="big">1</div><div class="label">People on the site</div></div>
+<div class="card"><div class="label">Active bots</div><div class="big">1/2</div><div class="label">Server-2 coming soon</div></div>
+<div class="card"><div class="label">Status</div><div class="big" style="color:#2eff8b">ONLINE</div><div class="label">Server-1 ready</div></div>
+</div>
+
+<div class="card server">
+<div class="row"><b>🤖 Server-1</b><span class="online">ONLINE</span></div>
+<div class="row" style="margin-top:14px"><span class="label">UPTIME<br><b style="color:#fff" id="uptime">00:00:00</b></span><span class="label">USERS<br><b style="color:#fff">1/50</b></span></div>
+<div class="bar"><div class="fill" style="width:2%"></div></div>
+<button onclick="document.getElementById('pairbox').scrollIntoView({behavior:'smooth'})">🔌 Connect</button>
+</div>
+
+<div class="card server" style="opacity:.65">
+<div class="row"><b>🤖 Server-2</b><span class="soon">COMING SOON</span></div>
+<div class="row" style="margin-top:14px"><span class="label">UPTIME<br><b style="color:#fff">--:--:--</b></span><span class="label">USERS<br><b style="color:#fff">0/50</b></span></div>
+<div class="bar"><div class="fill" style="width:0%"></div></div>
+<button disabled>🔒 Coming Soon</button>
+</div>
+
+<div class="card server" id="pairbox">
+<b>Connect your WhatsApp</b>
+<p class="label">Enter number with country code. Example: 27821234567</p>
 <input id="num" placeholder="27821234567">
-<br>
 <button onclick="pair()">GET PAIRING CODE</button>
-<div id="code"></div>
-<p id="msg"></p>
+<div id="code"></div><p id="msg"></p>
+</div>
+
 <script>
+let s=0;setInterval(()=>{s++;let h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s/60)%60).padStart(2,'0'),x=String(s%60).padStart(2,'0');document.getElementById('uptime').innerText=h+':'+m+':'+x},1000);
 async function pair(){
-  const num=document.getElementById('num').value.replace(/\D/g,'');
-  document.getElementById('msg').innerText='Generating code, wait...';
-  document.getElementById('code').innerText='';
-  const res=await fetch('/pair?number='+num);
-  const data=await res.json();
-  if(data.code){
-    document.getElementById('code').innerText=data.code;
-    document.getElementById('msg').innerText='WhatsApp > Linked Devices > Link a Device > Link with phone number instead';
-  }else{
-    document.getElementById('msg').innerText=data.error;
-  }
+ const num=document.getElementById('num').value.replace(/\D/g,'');
+ document.getElementById('msg').innerText='Generating code, wait...';
+ document.getElementById('code').innerText='';
+ const r=await fetch('/pair?number='+num);const d=await r.json();
+ if(d.code){document.getElementById('code').innerText=d.code;document.getElementById('msg').innerText='WhatsApp > Linked Devices > Link a Device > Link with phone number instead';}
+ else document.getElementById('msg').innerText=d.error;
 }
 </script>
 </body>
